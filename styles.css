@@ -1,0 +1,238 @@
+/* Scoped styles for the Clarify Extension */
+
+/* Controls Toolbar */
+.clarify-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+  width: 100%;
+  position: sticky;
+  top: 10px;
+  z-index: 100;
+  pointer-events: none; /* Let clicks pass through empty space */
+}
+
+.clarify-controls > * {
+  pointer-events: auto; /* Re-enable clicks on the button itself */
+}
+
+.clarify-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #ffffff;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Give button a shadow so it pops when floating */
+  margin-right: 8px;
+}
+
+.clarify-toggle-btn:hover {
+  background-color: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.clarify-toggle-btn svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+}
+
+/* Horizontal Scrolling Layout */
+.markdown-cards-scroll-wrapper.layout-horizontal {
+  display: flex;
+  overflow-x: auto;
+  width: 100%; /* Constrain to parent width so overflow-x triggers correctly */
+  min-width: 0; /* Prevent flex item min-width:auto from blowing out the parent */
+  box-sizing: border-box;
+  gap: 24px;
+  padding: 24px; /* Equal 24px on all sides — shadows reach 24px (8px offset + 16px blur) */
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  align-items: flex-start; /* Natural card heights; avoids Chrome bug where stretch + max-content balloons wrapper to sum of all card heights */
+  scrollbar-width: none;
+}
+
+/* Vertical Scrolling Layout */
+.markdown-cards-scroll-wrapper.layout-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+
+/* Horizontal Custom Scrollbar */
+.markdown-cards-scroll-wrapper.layout-horizontal::-webkit-scrollbar {
+  display: none;
+}
+
+/* The Card Base - Dark Neumorphic Theme */
+.markdown-card {
+  background: #141414; /* Just off-black to allow shadows */
+  border-radius: 20px;
+  padding: 28px 28px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    8px 8px 16px #000000,
+    -8px -8px 16px #242424; /* Neumorphic outer shadows */
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 400;
+  color: #c2c2c2;
+  -webkit-font-smoothing: antialiased;
+  word-break: break-word;
+}
+
+/* Layout Specific Dimensions */
+.layout-horizontal .markdown-card {
+  flex: 0 0 clamp(300px, 80%, 460px);
+  scroll-snap-align: start;
+}
+
+.layout-vertical .markdown-card {
+  width: 100%;
+}
+
+.markdown-card:hover {
+  box-shadow: 
+    10px 10px 20px #000000, 
+    -10px -10px 20px #2a2a2a; /* Slightly elevated neumorphism */
+}
+
+/* Scoped Typography for Vantablack theme */
+.markdown-card h1 {
+  color: #ffffff;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  font-size: 1.45em;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.markdown-card h2,
+.markdown-card h3,
+.markdown-card h4 {
+  color: #f0f0f0;
+  font-weight: 600;
+  margin-top: 1.4em;
+  margin-bottom: 0.4em;
+  letter-spacing: -0.01em;
+}
+
+.markdown-card h2 { border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.35em; font-size: 1.2em; }
+.markdown-card h3 { font-size: 1.05em; }
+.markdown-card h4 { font-size: 0.95em; color: #c8c8c8; }
+
+.markdown-card p {
+  margin-top: 0;
+  margin-bottom: 1em;
+}
+
+.markdown-card strong,
+.markdown-card b {
+  color: #f0f0f0;
+  font-weight: 600;
+}
+
+.markdown-card ul,
+.markdown-card ol {
+  margin-top: 0.5em;
+  margin-bottom: 1em;
+  padding-left: 1.5em;
+}
+
+.markdown-card li {
+  margin-bottom: 0.4em;
+}
+
+.markdown-card li::marker {
+  color: #818cf8;
+}
+
+.markdown-card a {
+  color: #818cf8;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.markdown-card a:hover {
+  color: #a5b4fc;
+  text-decoration: underline;
+}
+
+.markdown-card blockquote {
+  background-color: rgba(129, 140, 248, 0.06);
+  border-left: 3px solid #818cf8;
+  padding: 0.75em 1em;
+  color: #b4b8c8;
+  font-style: italic;
+  margin: 1em 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.markdown-card code {
+  background-color: rgba(255, 255, 255, 0.07);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  padding: 0.18em 0.42em;
+  border-radius: 4px;
+  color: #f9a8d4;
+  font-size: 0.875em;
+}
+
+.markdown-card pre {
+  background-color: #111827;
+  padding: 1em;
+  overflow-x: auto;
+  border-radius: 8px;
+  margin: 1em 0;
+  border: 1px solid #374151;
+}
+
+.markdown-card pre code {
+  background-color: transparent;
+  color: #e2e4e9;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.875em;
+  line-height: 1.6;
+}
+
+.markdown-card > *:first-child {
+  margin-top: 0 !important;
+}
+
+.markdown-card > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* General Dark Mode updates (just for toggle btn since card is already black) */
+@media (prefers-color-scheme: dark) {
+  .clarify-toggle-btn {
+    background-color: #374151;
+    color: #f3f4f6;
+    border-color: #4b5563;
+  }
+  .clarify-toggle-btn:hover {
+    background-color: #4b5563;
+    border-color: #6b7280;
+  }
+}
+
+/* Fallback for site-specific dark mode classes */
+html.dark .clarify-toggle-btn,
+.dark-theme .clarify-toggle-btn {
+  background-color: #374151;
+  color: #f3f4f6;
+  border-color: #4b5563;
+}

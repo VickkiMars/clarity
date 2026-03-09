@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Clarify Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Clarify</h1>
+      <p class="subtitle">Manage allowed websites</p>
+    </header>
+
+    <div class="add-section">
+      <input type="text" id="site-input" placeholder="e.g. example.com" autocomplete="off" />
+      <button id="add-btn">Add</button>
+    </div>
+
+    <div class="list-section">
+      <h3>Active Websites</h3>
+      <ul id="site-list">
+        <!-- List items populated dynamically -->
+      </ul>
+      <p id="empty-state" class="empty-state hidden">No custom websites added yet.</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
